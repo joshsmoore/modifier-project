@@ -79,6 +79,7 @@
   iso: 64
   power: "1/16"
   distance: 18
+  setupImage: magsnoot_setup.jpg
 - id: magsnoot-1_apples
   modifier: magsnoot-1
   subject: apples
@@ -86,6 +87,7 @@
   iso: 64
   power: "1/16"
   distance: 18
+  setupImage: magsnoot_setup.jpg
 
 - id: magsnoot-2_glass
   modifier: magsnoot-2
@@ -94,6 +96,7 @@
   iso: 64
   power: "1/16 +0.3"
   distance: 18
+  setupImage: magsnoot_setup.jpg
 - id: magsnoot-2_apples
   modifier: magsnoot-2
   subject: apples
@@ -101,6 +104,7 @@
   iso: 64
   power: "1/16 +0.3"
   distance: 18
+  setupImage: magsnoot_setup.jpg
 
 - id: magsnoot-3_glass
   modifier: magsnoot-3
@@ -109,6 +113,7 @@
   iso: 64
   power: "1/16 +0.7"
   distance: 18
+  setupImage: magsnoot_setup.jpg
 - id: magsnoot-3_apples
   modifier: magsnoot-3
   subject: apples
@@ -116,6 +121,7 @@
   iso: 64
   power: "1/16 +0.7"
   distance: 18
+  setupImage: magsnoot_setup.jpg
 
 - id: magsnoot-4_glass
   modifier: magsnoot-4
@@ -124,6 +130,7 @@
   iso: 64
   power: "1/8"
   distance: 18
+  setupImage: magsnoot_setup.jpg
 - id: magsnoot-4_apples
   modifier: magsnoot-4
   subject: apples
@@ -131,6 +138,7 @@
   iso: 64
   power: "1/8"
   distance: 18
+  setupImage: magsnoot_setup.jpg
 
 - id: magsnoot-grid-1_glass
   modifier: magsnoot-grid-1
@@ -139,6 +147,7 @@
   iso: 64
   power: "1/8"
   distance: 18
+  setupImage: magsnoot_setup.jpg
 - id: magsnoot-grid-1_apples
   modifier: magsnoot-grid-1
   subject: apples
@@ -146,6 +155,7 @@
   iso: 64
   power: "1/8"
   distance: 18
+  setupImage: magsnoot_setup.jpg
 
 - id: magsnoot-grid-2_glass
   modifier: magsnoot-grid-2
@@ -154,6 +164,7 @@
   iso: 64
   power: "1/8 +0.3"
   distance: 18
+  setupImage: magsnoot_setup.jpg
 - id: magsnoot-grid-2_apples
   modifier: magsnoot-grid-2
   subject: apples
@@ -161,6 +172,7 @@
   iso: 64
   power: "1/8 +0.3"
   distance: 18
+  setupImage: magsnoot_setup.jpg
 
 - id: magsnoot-grid-3_glass
   modifier: magsnoot-grid-3
@@ -169,6 +181,7 @@
   iso: 64
   power: "1/8 +0.7"
   distance: 18
+  setupImage: magsnoot_setup.jpg
 - id: magsnoot-grid-3_apples
   modifier: magsnoot-grid-3
   subject: apples
@@ -176,6 +189,7 @@
   iso: 64
   power: "1/8 +0.7"
   distance: 18
+  setupImage: magsnoot_setup.jpg
 
 - id: magsnoot-grid-4_glass
   modifier: magsnoot-grid-4
@@ -184,6 +198,7 @@
   iso: 64
   power: "1/4"
   distance: 18
+  setupImage: magsnoot_setup.jpg
 - id: magsnoot-grid-4_apples
   modifier: magsnoot-grid-4
   subject: apples
@@ -191,6 +206,7 @@
   iso: 64
   power: "1/4"
   distance: 18
+  setupImage: magsnoot_setup.jpg
 
 - id: softbox-24-bare_glass
   modifier: softbox-24-bare

@@ -27,6 +27,7 @@ export function groupSlug(mod: { data: { class: ModifierClass; size?: string } }
 function titleFor(cls: ModifierClass, size?: string): string {
   if (cls === 'softbox' && size) return `${size} softbox`;
   if (cls === 'snoot') return 'Snoot';
+  if (cls === 'sphere') return 'MagSphere';
   if (cls === 'bare') return 'Bare flash';
   if (cls === 'reflector') return 'Reflector';
   return 'Other';

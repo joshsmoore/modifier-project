@@ -78,7 +78,7 @@
   image: magsnoot-1_glass.jpg
   iso: 64
   power: "1/16"
-  distance: 18
+  distance: 46
   setupImage: magsnoot_setup.jpg
 - id: magsnoot-1_apples
   modifier: magsnoot-1
@@ -86,7 +86,7 @@
   image: magsnoot-1_apples.jpg
   iso: 64
   power: "1/16"
-  distance: 18
+  distance: 46
   setupImage: magsnoot_setup.jpg
 
 - id: magsnoot-2_glass
@@ -95,7 +95,7 @@
   image: magsnoot-2_glass.jpg
   iso: 64
   power: "1/16 +0.3"
-  distance: 18
+  distance: 46
   setupImage: magsnoot_setup.jpg
 - id: magsnoot-2_apples
   modifier: magsnoot-2
@@ -103,7 +103,7 @@
   image: magsnoot-2_apples.jpg
   iso: 64
   power: "1/16 +0.3"
-  distance: 18
+  distance: 46
   setupImage: magsnoot_setup.jpg
 
 - id: magsnoot-3_glass
@@ -112,7 +112,7 @@
   image: magsnoot-3_glass.jpg
   iso: 64
   power: "1/16 +0.7"
-  distance: 18
+  distance: 46
   setupImage: magsnoot_setup.jpg
 - id: magsnoot-3_apples
   modifier: magsnoot-3
@@ -120,7 +120,7 @@
   image: magsnoot-3_apples.jpg
   iso: 64
   power: "1/16 +0.7"
-  distance: 18
+  distance: 46
   setupImage: magsnoot_setup.jpg
 
 - id: magsnoot-4_glass
@@ -129,7 +129,7 @@
   image: magsnoot-4_glass.jpg
   iso: 64
   power: "1/8"
-  distance: 18
+  distance: 46
   setupImage: magsnoot_setup.jpg
 - id: magsnoot-4_apples
   modifier: magsnoot-4
@@ -137,7 +137,7 @@
   image: magsnoot-4_apples.jpg
   iso: 64
   power: "1/8"
-  distance: 18
+  distance: 46
   setupImage: magsnoot_setup.jpg
 
 - id: magsnoot-grid-1_glass
@@ -146,7 +146,7 @@
   image: magsnoot-grid-1_glass.jpg
   iso: 64
   power: "1/8"
-  distance: 18
+  distance: 46
   setupImage: magsnoot_setup.jpg
 - id: magsnoot-grid-1_apples
   modifier: magsnoot-grid-1
@@ -154,7 +154,7 @@
   image: magsnoot-grid-1_apples.jpg
   iso: 64
   power: "1/8"
-  distance: 18
+  distance: 46
   setupImage: magsnoot_setup.jpg
 
 - id: magsnoot-grid-2_glass
@@ -163,7 +163,7 @@
   image: magsnoot-grid-2_glass.jpg
   iso: 64
   power: "1/8 +0.3"
-  distance: 18
+  distance: 46
   setupImage: magsnoot_setup.jpg
 - id: magsnoot-grid-2_apples
   modifier: magsnoot-grid-2
@@ -171,7 +171,7 @@
   image: magsnoot-grid-2_apples.jpg
   iso: 64
   power: "1/8 +0.3"
-  distance: 18
+  distance: 46
   setupImage: magsnoot_setup.jpg
 
 - id: magsnoot-grid-3_glass
@@ -180,7 +180,7 @@
   image: magsnoot-grid-3_glass.jpg
   iso: 64
   power: "1/8 +0.7"
-  distance: 18
+  distance: 46
   setupImage: magsnoot_setup.jpg
 - id: magsnoot-grid-3_apples
   modifier: magsnoot-grid-3
@@ -188,7 +188,7 @@
   image: magsnoot-grid-3_apples.jpg
   iso: 64
   power: "1/8 +0.7"
-  distance: 18
+  distance: 46
   setupImage: magsnoot_setup.jpg
 
 - id: magsnoot-grid-4_glass
@@ -197,7 +197,7 @@
   image: magsnoot-grid-4_glass.jpg
   iso: 64
   power: "1/4"
-  distance: 18
+  distance: 46
   setupImage: magsnoot_setup.jpg
 - id: magsnoot-grid-4_apples
   modifier: magsnoot-grid-4
@@ -205,7 +205,7 @@
   image: magsnoot-grid-4_apples.jpg
   iso: 64
   power: "1/4"
-  distance: 18
+  distance: 46
   setupImage: magsnoot_setup.jpg
 
 - id: softbox-24-bare_glass
@@ -214,7 +214,7 @@
   image: softbox-24-bare_glass.jpg
   iso: 64
   power: "1/16"
-  distance: 18
+  distance: 46
   setupImage: softbox-24-bare_setup.jpg
 - id: softbox-24-bare_apples
   modifier: softbox-24-bare
@@ -222,7 +222,7 @@
   image: softbox-24-bare_apples.jpg
   iso: 64
   power: "1/16"
-  distance: 18
+  distance: 46
   setupImage: softbox-24-bare_setup.jpg
 
 - id: softbox-24-baffle_glass
@@ -231,14 +231,14 @@
   image: softbox-24-baffle_glass.jpg
   iso: 64
   power: "1/16 +0.3"
-  distance: 18
+  distance: 46
 - id: softbox-24-baffle_apples
   modifier: softbox-24-baffle
   subject: apples
   image: softbox-24-baffle_apples.jpg
   iso: 64
   power: "1/16 +0.3"
-  distance: 18
+  distance: 46
 
 - id: softbox-24-diffusion_glass
   modifier: softbox-24-diffusion
@@ -246,14 +246,14 @@
   image: softbox-24-diffusion_glass.jpg
   iso: 64
   power: "1/8"
-  distance: 18
+  distance: 46
 - id: softbox-24-diffusion_apples
   modifier: softbox-24-diffusion
   subject: apples
   image: softbox-24-diffusion_apples.jpg
   iso: 64
   power: "1/8"
-  distance: 18
+  distance: 46
 
 - id: softbox-24-diffusion-grid_glass
   modifier: softbox-24-diffusion-grid
@@ -261,14 +261,14 @@
   image: softbox-24-diffusion-grid_glass.jpg
   iso: 64
   power: "1/4"
-  distance: 18
+  distance: 46
 - id: softbox-24-diffusion-grid_apples
   modifier: softbox-24-diffusion-grid
   subject: apples
   image: softbox-24-diffusion-grid_apples.jpg
   iso: 64
   power: "1/4"
-  distance: 18
+  distance: 46
 
 - id: softbox-36-bare_glass
   modifier: softbox-36-bare
@@ -276,7 +276,7 @@
   image: softbox-36-bare_glass.jpg
   iso: 64
   power: "1/16"
-  distance: 18
+  distance: 46
   setupImage: softbox-36-bare_setup.jpg
 - id: softbox-36-bare_apples
   modifier: softbox-36-bare
@@ -284,7 +284,7 @@
   image: softbox-36-bare_apples.jpg
   iso: 64
   power: "1/16"
-  distance: 18
+  distance: 46
   setupImage: softbox-36-bare_setup.jpg
 
 - id: softbox-36-baffle_glass
@@ -293,14 +293,14 @@
   image: softbox-36-baffle_glass.jpg
   iso: 64
   power: "1/16 +0.3"
-  distance: 18
+  distance: 46
 - id: softbox-36-baffle_apples
   modifier: softbox-36-baffle
   subject: apples
   image: softbox-36-baffle_apples.jpg
   iso: 64
   power: "1/16 +0.3"
-  distance: 18
+  distance: 46
 
 - id: softbox-36-diffusion_glass
   modifier: softbox-36-diffusion
@@ -308,14 +308,14 @@
   image: softbox-36-diffusion_glass.jpg
   iso: 64
   power: "1/8"
-  distance: 18
+  distance: 46
 - id: softbox-36-diffusion_apples
   modifier: softbox-36-diffusion
   subject: apples
   image: softbox-36-diffusion_apples.jpg
   iso: 64
   power: "1/8"
-  distance: 18
+  distance: 46
 
 - id: softbox-36-diffusion-grid_glass
   modifier: softbox-36-diffusion-grid
@@ -323,11 +323,62 @@
   image: softbox-36-diffusion-grid_glass.jpg
   iso: 64
   power: "1/4"
-  distance: 18
+  distance: 46
 - id: softbox-36-diffusion-grid_apples
   modifier: softbox-36-diffusion-grid
   subject: apples
   image: softbox-36-diffusion-grid_apples.jpg
   iso: 64
   power: "1/4"
-  distance: 18
+  distance: 46
+
+- id: sphere_glass
+  modifier: sphere
+  subject: glass
+  image: sphere_glass.jpg
+  iso: 64
+  power: "1/8"
+  distance: 46
+  setupImage: sphere_setup.jpg
+- id: sphere_apples
+  modifier: sphere
+  subject: apples
+  image: sphere_apples.jpg
+  iso: 64
+  power: "1/8"
+  distance: 46
+  setupImage: sphere_setup.jpg
+
+- id: sphere-grid_glass
+  modifier: sphere-grid
+  subject: glass
+  image: sphere-grid_glass.jpg
+  iso: 64
+  power: "1/2"
+  distance: 46
+  setupImage: sphere_setup.jpg
+- id: sphere-grid_apples
+  modifier: sphere-grid
+  subject: apples
+  image: sphere-grid_apples.jpg
+  iso: 64
+  power: "1/2"
+  distance: 46
+  setupImage: sphere_setup.jpg
+
+- id: sphere-double-grid_glass
+  modifier: sphere-double-grid
+  subject: glass
+  image: sphere-double-grid_glass.jpg
+  iso: 100
+  power: "1/1"
+  distance: 46
+  setupImage: sphere_setup.jpg
+- id: sphere-double-grid_apples
+  modifier: sphere-double-grid
+  subject: apples
+  image: sphere-double-grid_apples.jpg
+  iso: 100
+  power: "1/1"
+  distance: 46
+  setupImage: sphere_setup.jpg

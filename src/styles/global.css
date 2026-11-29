@@ -410,6 +410,7 @@ kbd {
 .setup-shot {
   margin-top: var(--s-4);
 }
+.setup-shot h2,
 .setup-shot h3 {
   font-size: var(--step-1);
   color: var(--fg-muted);

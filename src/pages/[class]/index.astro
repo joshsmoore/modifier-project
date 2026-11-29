@@ -29,10 +29,22 @@ const extraImages =
 const sections = await Promise.all(
   group.modifiers.map(async (mod) => {
     const shots = await shotsForModifier(mod.id);
-    const setupImg = tryGetShotImage(shots.glass?.data.setupImage);
-    return { mod, shots, setupImg };
+    return { mod, shots };
   }),
 );
+
+const uniqueSetupFiles = [
+  ...new Set(
+    sections.flatMap(({ shots }) =>
+      [shots.glass?.data.setupImage, shots.apples?.data.setupImage].filter(
+        (f): f is string => Boolean(f),
+      ),
+    ),
+  ),
+];
+const setupImages = uniqueSetupFiles
+  .map((name) => tryGetShotImage(name))
+  .filter((img): img is NonNullable<typeof img> => Boolean(img));
 ---
 
 <Base title={`${group.title} — Modifier Project`} description={`${group.title} configurations`}>
@@ -48,7 +60,7 @@ const sections = await Promise.all(
   </header>
 
   <ul class="config-list">
-    {sections.map(({ mod, shots, setupImg }) => (
+    {sections.map(({ mod, shots }) => (
       <li class="config-block">
         <header>
           <h2>{mod.data.name}</h2>
@@ -76,19 +88,22 @@ const sections = await Promise.all(
             />
           )}
         </div>
-        {setupImg && (
-          <div class="setup-shot">
-            <h3>Setup</h3>
-            <ShotFigure
-              image={setupImg}
-              alt={`${mod.data.name} — setup`}
-              showDownload={false}
-            />
-          </div>
-        )}
       </li>
     ))}
   </ul>
+
+  {setupImages.length > 0 && (
+    <section class="setup-shot">
+      <h2>Setup</h2>
+      {setupImages.map((img) => (
+        <ShotFigure
+          image={img}
+          alt={`${group.title} — setup`}
+          showDownload={false}
+        />
+      ))}
+    </section>
+  )}
 
   {groupContent && (
     <section class="group-overview">

@@ -1,7 +1,7 @@
 import { defineCollection, z, reference } from 'astro:content';
 import { glob, file } from 'astro/loaders';
 
-const modifierClass = z.enum(['bare', 'snoot', 'sphere', 'softbox', 'reflector', 'other']);
+const modifierClass = z.enum(['bare', 'snoot', 'sphere', 'bounce', 'softbox', 'reflector', 'other']);
 const subject = z.enum(['glass', 'apples']);
 
 const modifiers = defineCollection({

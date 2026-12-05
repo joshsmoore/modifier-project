@@ -6,8 +6,8 @@
  *   tsx scripts/generate-instagram.ts <arg>
  *
  * <arg> is resolved in this order:
- *   1. Exact modifier slug      — e.g. "speedlight"            → 1 modifier
- *   2. Modifier class           — e.g. "bare" | "snoot"        → every modifier in that class
+ *   1. Modifier class           — e.g. "bare" | "snoot" | "sphere" → every modifier in that class
+ *   2. Exact modifier slug      — e.g. "speedlight"            → 1 modifier
  *   3. Slug prefix              — e.g. "magsnoot" | "softbox-24" → every modifier whose slug starts with it
  *
  * Subject shots (glass, apples) are center-cropped 2:3 → 4:5. Setup
@@ -124,13 +124,13 @@ async function loadGroup(className: string): Promise<GroupMeta | null> {
 }
 
 function pickSlugs(arg: string, modifiers: Map<string, ModifierMeta>): string[] {
-  if (modifiers.has(arg)) return [arg];
-
   const classMatches = [...modifiers.values()]
     .filter((m) => m.class === arg)
     .map((m) => m.slug)
     .sort();
   if (classMatches.length > 0) return classMatches;
+
+  if (modifiers.has(arg)) return [arg];
 
   const prefixMatches = [...modifiers.keys()]
     .filter((slug) => slug.startsWith(arg))

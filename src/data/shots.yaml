@@ -382,3 +382,54 @@
   power: "1/1"
   distance: 46
   setupImage: sphere_setup.jpg
+
+- id: bounce_glass
+  modifier: bounce
+  subject: glass
+  image: bounce_glass.jpg
+  iso: 64
+  power: "1/8"
+  distance: 46
+  setupImage: bounce_setup.jpg
+- id: bounce_apples
+  modifier: bounce
+  subject: apples
+  image: bounce_apples.jpg
+  iso: 64
+  power: "1/8"
+  distance: 46
+  setupImage: bounce_setup.jpg
+
+- id: bounce-grid_glass
+  modifier: bounce-grid
+  subject: glass
+  image: bounce-grid_glass.jpg
+  iso: 64
+  power: "1/2"
+  distance: 46
+  setupImage: bounce_setup.jpg
+- id: bounce-grid_apples
+  modifier: bounce-grid
+  subject: apples
+  image: bounce-grid_apples.jpg
+  iso: 64
+  power: "1/2"
+  distance: 46
+  setupImage: bounce_setup.jpg
+
+- id: bounce-double-grid_glass
+  modifier: bounce-double-grid
+  subject: glass
+  image: bounce-double-grid_glass.jpg
+  iso: 200
+  power: "1/1"
+  distance: 46
+  setupImage: bounce_setup.jpg
+- id: bounce-double-grid_apples
+  modifier: bounce-double-grid
+  subject: apples
+  image: bounce-double-grid_apples.jpg
+  iso: 200
+  power: "1/1"
+  distance: 46
+  setupImage: bounce_setup.jpg

@@ -11,6 +11,7 @@ class CompareSlider extends HTMLElement {
   private mounted = false;
   private imgA: HTMLImageElement | null = null;
   private imgB: HTMLImageElement | null = null;
+  private loadToken = 0;
 
   connectedCallback() {
     this.tryMount();
@@ -50,6 +51,7 @@ class CompareSlider extends HTMLElement {
       this.addEventListener('pointermove', this.onPointerMove);
       this.addEventListener('pointerup', this.onPointerUp);
       this.addEventListener('pointercancel', this.onPointerUp);
+      this.addEventListener('mousedown', this.onMouseDown);
       this.addEventListener('keydown', this.onKeyDown);
       this.addEventListener('dragstart', this.onDragStart);
       this.addEventListener('selectstart', this.onSelectStart);
@@ -61,10 +63,38 @@ class CompareSlider extends HTMLElement {
   }
 
   private applySources(a: string, b: string, altA: string, altB: string) {
-    if (this.imgA && this.imgA.src !== a) this.imgA.src = a;
-    if (this.imgA && this.imgA.alt !== altA) this.imgA.alt = altA;
-    if (this.imgB && this.imgB.src !== b) this.imgB.src = b;
-    if (this.imgB && this.imgB.alt !== altB) this.imgB.alt = altB;
+    if (!this.imgA || !this.imgB) return;
+    // Alt updates are cheap and don't trigger decode, do them immediately.
+    if (this.imgA.alt !== altA) this.imgA.alt = altA;
+    if (this.imgB.alt !== altB) this.imgB.alt = altB;
+
+    const needA = !this.imgA.src.endsWith(a);
+    const needB = !this.imgB.src.endsWith(b);
+    if (!needA && !needB) return;
+
+    // Preload off-screen first, then swap the visible <img>'s src only
+    // once the new resource is decoded. Without this, Safari drops the
+    // first pointerdown after a src swap (presumably because the live
+    // <img> is in a transient decode/layout state).
+    const token = ++this.loadToken;
+    const preload = (src: string): Promise<void> => {
+      const img = new Image();
+      img.src = src;
+      const decoded = typeof img.decode === 'function'
+        ? img.decode().catch(() => undefined)
+        : new Promise<void>((r) => { img.onload = img.onerror = () => r(); });
+      return decoded as Promise<void>;
+    };
+
+    const tasks: Promise<void>[] = [];
+    if (needA) tasks.push(preload(a));
+    if (needB) tasks.push(preload(b));
+
+    Promise.all(tasks).then(() => {
+      if (token !== this.loadToken || !this.imgA || !this.imgB) return;
+      if (needA) this.imgA.src = a;
+      if (needB) this.imgB.src = b;
+    });
   }
 
   // Suppress Safari's native drag/selection — without these, the first
@@ -104,7 +134,39 @@ class CompareSlider extends HTMLElement {
       }
     }
     this.pointerId = null;
+    this.stopMouseFallback();
   };
+
+  // Safari drops the pointerdown that normally follows a native-UI
+  // interaction (clicking a <select> and picking an option) — only
+  // mousedown fires on the next click. Without this fallback the first
+  // drag after any selection change does nothing until the user
+  // releases and tries again.
+  private onMouseDown = (e: MouseEvent) => {
+    if (this.dragging) return; // pointerdown already handled this
+    e.preventDefault();
+    this.dragging = true;
+    this.pointerId = null;
+    this.setFromClient(e.clientX);
+    document.addEventListener('mousemove', this.onMouseMove);
+    document.addEventListener('mouseup', this.onMouseUp);
+  };
+
+  private onMouseMove = (e: MouseEvent) => {
+    if (!this.dragging || this.pointerId != null) return;
+    this.setFromClient(e.clientX);
+  };
+
+  private onMouseUp = () => {
+    if (this.pointerId != null) return;
+    this.dragging = false;
+    this.stopMouseFallback();
+  };
+
+  private stopMouseFallback() {
+    document.removeEventListener('mousemove', this.onMouseMove);
+    document.removeEventListener('mouseup', this.onMouseUp);
+  }
 
   private onKeyDown = (e: KeyboardEvent) => {
     const step = e.shiftKey ? 10 : 2;
@@ -127,8 +189,12 @@ class CompareSlider extends HTMLElement {
   };
 
   private setFromEvent(e: PointerEvent) {
+    this.setFromClient(e.clientX);
+  }
+
+  private setFromClient(clientX: number) {
     const rect = this.getBoundingClientRect();
-    const x = e.clientX - rect.left;
+    const x = clientX - rect.left;
     this.pos = Math.max(0, Math.min(100, (x / rect.width) * 100));
     this.update();
   }

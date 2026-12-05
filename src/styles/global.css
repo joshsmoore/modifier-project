@@ -524,6 +524,23 @@ kbd {
   border: 1px solid var(--border);
   overflow: hidden;
 }
+.compare-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-4);
+  margin-top: var(--s-4);
+}
+.compare-stats > .caption {
+  margin-top: 0;
+  padding: var(--s-3);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+}
+@media (max-width: 640px) {
+  .compare-stats {
+    grid-template-columns: 1fr;
+  }
+}
 .compare-stage .empty {
   padding: var(--s-6);
   text-align: center;

@@ -14,12 +14,19 @@ const shots = (await getCollection('shots')).filter((s) =>
 
 // Build { modifierId: { subject: processedImageUrl } } at build time.
 type Subject = 'glass' | 'apples';
+type ShotStats = { power: string; distance: number; iso: number };
 const imageMap: Record<string, Partial<Record<Subject, string>>> = {};
+const statsMap: Record<string, Partial<Record<Subject, ShotStats>>> = {};
 for (const s of shots) {
   const file = getShotImage(s.data.image);
   const out = await getImage({ src: file, width: 1600, format: 'webp', quality: 85 });
   const key = s.data.modifier.id;
   (imageMap[key] ??= {})[s.data.subject] = out.src;
+  (statsMap[key] ??= {})[s.data.subject] = {
+    power: s.data.power,
+    distance: s.data.distance,
+    iso: s.data.iso,
+  };
 }
 
 // Modifier label lookup for JS.
@@ -106,8 +113,24 @@ for (const g of groups) {
     </div>
   </div>
 
+  <div class="compare-stats" id="compare-stats" hidden>
+    <dl class="caption">
+      <dt>A</dt><dd id="stats-label-a">—</dd>
+      <dt>Power</dt><dd id="stats-power-a">—</dd>
+      <dt>Distance</dt><dd id="stats-distance-a">—</dd>
+      <dt>ISO</dt><dd id="stats-iso-a">—</dd>
+    </dl>
+    <dl class="caption">
+      <dt>B</dt><dd id="stats-label-b">—</dd>
+      <dt>Power</dt><dd id="stats-power-b">—</dd>
+      <dt>Distance</dt><dd id="stats-distance-b">—</dd>
+      <dt>ISO</dt><dd id="stats-iso-b">—</dd>
+    </dl>
+  </div>
+
   <script type="application/json" id="compare-images" set:html={JSON.stringify(imageMap)} />
   <script type="application/json" id="compare-labels" set:html={JSON.stringify(labels)} />
+  <script type="application/json" id="compare-stats-data" set:html={JSON.stringify(statsMap)} />
 
   <script>
     import '~/components/CompareSlider';
@@ -116,6 +139,8 @@ for (const g of groups) {
     import type { CompareView, CompareSubject } from '~/lib/url-state';
 
     type ImageMap = Record<string, Partial<Record<CompareSubject, string>>>;
+    type ShotStats = { power: string; distance: number; iso: number };
+    type StatsMap = Record<string, Partial<Record<CompareSubject, ShotStats>>>;
 
     const images = JSON.parse(
       document.getElementById('compare-images')!.textContent!,
@@ -123,6 +148,9 @@ for (const g of groups) {
     const labels = JSON.parse(
       document.getElementById('compare-labels')!.textContent!,
     ) as Record<string, string>;
+    const stats = JSON.parse(
+      document.getElementById('compare-stats-data')!.textContent!,
+    ) as StatsMap;
 
     const selA = document.getElementById('compare-a') as HTMLSelectElement;
     const selB = document.getElementById('compare-b') as HTMLSelectElement;
@@ -138,6 +166,15 @@ for (const g of groups) {
     const sideB = document.getElementById('side-b') as HTMLImageElement;
     const sideLabelA = document.getElementById('side-label-a')!;
     const sideLabelB = document.getElementById('side-label-b')!;
+    const statsPanel = document.getElementById('compare-stats')!;
+    const statsLabelA = document.getElementById('stats-label-a')!;
+    const statsPowerA = document.getElementById('stats-power-a')!;
+    const statsDistanceA = document.getElementById('stats-distance-a')!;
+    const statsIsoA = document.getElementById('stats-iso-a')!;
+    const statsLabelB = document.getElementById('stats-label-b')!;
+    const statsPowerB = document.getElementById('stats-power-b')!;
+    const statsDistanceB = document.getElementById('stats-distance-b')!;
+    const statsIsoB = document.getElementById('stats-iso-b')!;
 
     const state = parseCompareQuery(location.search);
     if (state.a) selA.value = state.a;
@@ -192,11 +229,23 @@ for (const g of groups) {
       viewSlider.hidden = !(ready && view === 'slider');
       viewSide.hidden = !(ready && view === 'side-by-side');
       viewToggle.hidden = !(ready && view === 'toggle');
+      statsPanel.hidden = !ready;
 
       if (!ready) return;
 
       const labelA = labels[a] ?? a;
       const labelB = labels[b] ?? b;
+
+      const statsA = stats[a]?.[subject];
+      const statsB = stats[b]?.[subject];
+      statsLabelA.textContent = labelA;
+      statsPowerA.textContent = statsA?.power ?? '—';
+      statsDistanceA.textContent = statsA ? `${statsA.distance}"` : '—';
+      statsIsoA.textContent = statsA ? String(statsA.iso) : '—';
+      statsLabelB.textContent = labelB;
+      statsPowerB.textContent = statsB?.power ?? '—';
+      statsDistanceB.textContent = statsB ? `${statsB.distance}"` : '—';
+      statsIsoB.textContent = statsB ? String(statsB.iso) : '—';
 
       // Slider
       slider.setAttribute('src-a', urlA!);

@@ -5,49 +5,75 @@
  * detection between identical framings.
  */
 class CompareToggle extends HTMLElement {
+  static readonly observedAttributes = ['src-a', 'src-b', 'alt-a', 'alt-b', 'label-a', 'label-b'];
   private showingB = false;
-  private imgEl!: HTMLImageElement;
-  private labelEl!: HTMLSpanElement;
+  private mounted = false;
+  private imgEl: HTMLImageElement | null = null;
+  private labelEl: HTMLSpanElement | null = null;
 
   connectedCallback() {
+    this.tryMount();
+  }
+
+  attributeChangedCallback() {
+    this.tryMount();
+  }
+
+  private tryMount() {
     const a = this.getAttribute('src-a');
     const b = this.getAttribute('src-b');
-    const altA = this.getAttribute('alt-a') ?? '';
-    const altB = this.getAttribute('alt-b') ?? '';
-    const labelA = this.getAttribute('label-a') ?? 'A';
-    const labelB = this.getAttribute('label-b') ?? 'B';
     if (!a || !b) return;
 
-    this.dataset.a = a;
-    this.dataset.b = b;
-    this.dataset.altA = altA;
-    this.dataset.altB = altB;
-    this.dataset.labelA = labelA;
-    this.dataset.labelB = labelB;
+    if (!this.mounted) {
+      this.innerHTML = `
+        <img draggable="false">
+        <span class="label"></span>
+      `;
+      this.imgEl = this.querySelector('img');
+      this.labelEl = this.querySelector('.label');
 
-    this.innerHTML = `
-      <img src="${a}" alt="${altA}" draggable="false">
-      <span class="label">${labelA}</span>
-    `;
-    this.imgEl = this.querySelector('img')!;
-    this.labelEl = this.querySelector('.label')!;
+      this.tabIndex = 0;
+      this.setAttribute('role', 'button');
+      this.setAttribute('aria-pressed', 'false');
 
-    // Preload B
+      this.addEventListener('click', this.toggle);
+      this.addEventListener('keydown', this.onKeyDown);
+
+      this.mounted = true;
+    }
+
+    this.applyState();
+    this.updateAriaLabel();
+
+    // Preload B so the first toggle is instant.
     const preload = new Image();
     preload.src = b;
-
-    this.tabIndex = 0;
-    this.setAttribute('role', 'button');
-    this.setAttribute('aria-pressed', 'false');
-    this.setAttribute('aria-label', `Toggle between ${labelA} and ${labelB}`);
-
-    this.addEventListener('click', this.toggle);
-    this.addEventListener('keydown', this.onKeyDown);
   }
 
   disconnectedCallback() {
     this.removeEventListener('click', this.toggle);
     this.removeEventListener('keydown', this.onKeyDown);
+  }
+
+  private applyState() {
+    const a = this.getAttribute('src-a') ?? '';
+    const b = this.getAttribute('src-b') ?? '';
+    const altA = this.getAttribute('alt-a') ?? '';
+    const altB = this.getAttribute('alt-b') ?? '';
+    const labelA = this.getAttribute('label-a') ?? 'A';
+    const labelB = this.getAttribute('label-b') ?? 'B';
+    const src = this.showingB ? b : a;
+    const alt = this.showingB ? altB : altA;
+    const label = this.showingB ? labelB : labelA;
+    if (this.imgEl && this.imgEl.src !== src) this.imgEl.src = src;
+    if (this.imgEl && this.imgEl.alt !== alt) this.imgEl.alt = alt;
+    if (this.labelEl) this.labelEl.textContent = label;
+  }
+
+  private updateAriaLabel() {
+    const labelA = this.getAttribute('label-a') ?? 'A';
+    const labelB = this.getAttribute('label-b') ?? 'B';
+    this.setAttribute('aria-label', `Toggle between ${labelA} and ${labelB}`);
   }
 
   private onKeyDown = (e: KeyboardEvent) => {
@@ -59,12 +85,7 @@ class CompareToggle extends HTMLElement {
 
   private toggle = () => {
     this.showingB = !this.showingB;
-    const next = this.showingB ? this.dataset.b! : this.dataset.a!;
-    const alt = this.showingB ? this.dataset.altB! : this.dataset.altA!;
-    const label = this.showingB ? this.dataset.labelB! : this.dataset.labelA!;
-    this.imgEl.src = next;
-    this.imgEl.alt = alt;
-    this.labelEl.textContent = label;
+    this.applyState();
     this.setAttribute('aria-pressed', this.showingB ? 'true' : 'false');
   };
 }

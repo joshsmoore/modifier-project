@@ -4,51 +4,88 @@
  * Dimensions come from the underlying images (identical by validation).
  */
 class CompareSlider extends HTMLElement {
+  static readonly observedAttributes = ['src-a', 'src-b', 'alt-a', 'alt-b'];
   private pos = 50; // percent, 0 = fully A, 100 = fully B
   private dragging = false;
   private pointerId: number | null = null;
+  private mounted = false;
+  private imgA: HTMLImageElement | null = null;
+  private imgB: HTMLImageElement | null = null;
 
   connectedCallback() {
+    this.tryMount();
+  }
+
+  attributeChangedCallback() {
+    this.tryMount();
+  }
+
+  private tryMount() {
     const a = this.getAttribute('src-a');
     const b = this.getAttribute('src-b');
     const altA = this.getAttribute('alt-a') ?? '';
     const altB = this.getAttribute('alt-b') ?? '';
     if (!a || !b) return;
 
-    this.innerHTML = `
-      <div class="slider-inner">
-        <div class="layer layer-bottom"><img src="${b}" alt="${altB}" draggable="false"></div>
-        <div class="layer layer-top"><img src="${a}" alt="${altA}" draggable="false"></div>
-        <div class="handle" aria-hidden="true"></div>
-      </div>
-    `;
+    if (!this.mounted) {
+      this.innerHTML = `
+        <div class="slider-inner">
+          <div class="layer layer-bottom"><img draggable="false"></div>
+          <div class="layer layer-top"><img draggable="false"></div>
+          <div class="handle" aria-hidden="true"></div>
+        </div>
+      `;
+      this.imgA = this.querySelector('.layer-top img');
+      this.imgB = this.querySelector('.layer-bottom img');
 
-    this.tabIndex = 0;
-    this.setAttribute('role', 'slider');
-    this.setAttribute('aria-label', 'Reveal comparison');
-    this.setAttribute('aria-valuemin', '0');
-    this.setAttribute('aria-valuemax', '100');
-    this.update();
+      this.tabIndex = 0;
+      this.setAttribute('role', 'slider');
+      this.setAttribute('aria-label', 'Reveal comparison');
+      this.setAttribute('aria-valuemin', '0');
+      this.setAttribute('aria-valuemax', '100');
+      this.setAttribute('draggable', 'false');
+      this.update();
 
-    this.addEventListener('pointerdown', this.onPointerDown);
-    this.addEventListener('pointermove', this.onPointerMove);
-    this.addEventListener('pointerup', this.onPointerUp);
-    this.addEventListener('pointercancel', this.onPointerUp);
-    this.addEventListener('keydown', this.onKeyDown);
+      this.addEventListener('pointerdown', this.onPointerDown);
+      this.addEventListener('pointermove', this.onPointerMove);
+      this.addEventListener('pointerup', this.onPointerUp);
+      this.addEventListener('pointercancel', this.onPointerUp);
+      this.addEventListener('keydown', this.onKeyDown);
+      this.addEventListener('dragstart', this.onDragStart);
+      this.addEventListener('selectstart', this.onSelectStart);
+
+      this.mounted = true;
+    }
+
+    this.applySources(a, b, altA, altB);
   }
 
-  disconnectedCallback() {
-    this.removeEventListener('pointerdown', this.onPointerDown);
-    this.removeEventListener('pointermove', this.onPointerMove);
-    this.removeEventListener('pointerup', this.onPointerUp);
-    this.removeEventListener('pointercancel', this.onPointerUp);
-    this.removeEventListener('keydown', this.onKeyDown);
+  private applySources(a: string, b: string, altA: string, altB: string) {
+    if (this.imgA && this.imgA.src !== a) this.imgA.src = a;
+    if (this.imgA && this.imgA.alt !== altA) this.imgA.alt = altA;
+    if (this.imgB && this.imgB.src !== b) this.imgB.src = b;
+    if (this.imgB && this.imgB.alt !== altB) this.imgB.alt = altB;
   }
+
+  // Suppress Safari's native drag/selection — without these, the first
+  // drag on the slider triggers a text-selection ghost that swallows
+  // pointer events until the user releases and tries again.
+  private onDragStart = (e: Event) => {
+    e.preventDefault();
+  };
+  private onSelectStart = (e: Event) => {
+    e.preventDefault();
+  };
 
   private onPointerDown = (e: PointerEvent) => {
+    e.preventDefault();
     this.dragging = true;
     this.pointerId = e.pointerId;
-    this.setPointerCapture(e.pointerId);
+    try {
+      this.setPointerCapture(e.pointerId);
+    } catch {
+      /* no-op */
+    }
     this.setFromEvent(e);
   };
 
@@ -57,7 +94,7 @@ class CompareSlider extends HTMLElement {
     this.setFromEvent(e);
   };
 
-  private onPointerUp = (e: PointerEvent) => {
+  private onPointerUp = () => {
     this.dragging = false;
     if (this.pointerId != null) {
       try {

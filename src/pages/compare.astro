@@ -247,14 +247,12 @@ for (const g of groups) {
       statsDistanceB.textContent = statsB ? `${statsB.distance}"` : '—';
       statsIsoB.textContent = statsB ? String(statsB.iso) : '—';
 
-      // Slider
+      // Slider — components react to attribute changes in place so the
+      // DOM (and its event listeners / pointer capture) stays stable.
       slider.setAttribute('src-a', urlA!);
       slider.setAttribute('src-b', urlB!);
       slider.setAttribute('alt-a', labelA);
       slider.setAttribute('alt-b', labelB);
-      // Force re-init by remounting content
-      slider.innerHTML = '';
-      (slider as any).connectedCallback?.();
 
       // Side by side
       sideA.src = urlA!;
@@ -271,8 +269,6 @@ for (const g of groups) {
       toggle.setAttribute('alt-b', labelB);
       toggle.setAttribute('label-a', labelA);
       toggle.setAttribute('label-b', labelB);
-      toggle.innerHTML = '';
-      (toggle as any).connectedCallback?.();
     }
   </script>
 </Base>
